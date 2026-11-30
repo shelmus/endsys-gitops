@@ -19,7 +19,6 @@ resources:
   - ./immich
   - ./kube-prometheus-stack
   - ./kube-system
-  - ./larder
   - ./longhorn-system
   - ./manatable
   - ./matrix
