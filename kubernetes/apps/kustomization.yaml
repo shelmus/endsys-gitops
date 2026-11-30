@@ -28,7 +28,6 @@ resources:
   - ./netbird
   - ./network
   - ./obsidian-livesync
-  - ./pelican
   - ./pocket-id
   - ./romm
   - ./taxsale-monitor

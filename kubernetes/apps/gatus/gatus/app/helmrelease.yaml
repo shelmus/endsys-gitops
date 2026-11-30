@@ -134,14 +134,6 @@ spec:
             - "[CONNECTED] == true"
             - "[STATUS] < 400"
         # Internal apps (private LAN)
-        - name: pelican
-          enabled: true
-          group: internal
-          url: https://pelican.endsys.cloud/up
-          interval: 1m
-          conditions:
-            - "[CONNECTED] == true"
-            - "[STATUS] == 200"
         # Calagopus (replaces pelican, plan Phase 4b). /api/settings is public
         # and answers even before login. oobe_step is "register" on a fresh
         # panel (first visitor becomes admin) and null once set up. Gatus
