@@ -28,6 +28,5 @@ resources:
   - ./obsidian-livesync
   - ./pocket-id
   - ./romm
-  - ./taxsale-monitor
   - ./velero
   - ./hindsight
