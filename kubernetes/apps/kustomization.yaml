@@ -16,7 +16,6 @@ resources:
   - ./forgejo-runner
   - ./garage
   - ./gatus
-  - ./home-assistant
   - ./immich
   - ./kube-prometheus-stack
   - ./kube-system
