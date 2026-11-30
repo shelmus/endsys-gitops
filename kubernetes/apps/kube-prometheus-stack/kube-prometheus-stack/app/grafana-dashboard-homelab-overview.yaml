@@ -362,7 +362,7 @@ data:
                 "uid": "$datasource"
               },
               "refId": "A",
-              "expr": "count(max by (schedule) (((time() - velero_backup_last_successful_timestamp{schedule!=\"\"}) > 93600) or (velero_backup_last_status{schedule!=\"\"} == 0))) or vector(0)",
+              "expr": "count(max by (schedule) (((((time() - velero_backup_last_successful_timestamp{schedule!=\"\"}) > 93600) or (velero_backup_last_status{schedule!=\"\"} == 0))) and on (schedule) velero_backup_attempt_total)) or vector(0)",
               "instant": true,
               "range": false
             }
@@ -888,7 +888,7 @@ data:
                 "uid": "$datasource"
               },
               "refId": "A",
-              "expr": "time() - max by (schedule) (velero_backup_last_successful_timestamp{schedule!=\"\"})",
+              "expr": "(time() - max by (schedule) (velero_backup_last_successful_timestamp{schedule!=\"\"})) and on (schedule) velero_backup_attempt_total",
               "instant": true,
               "range": false,
               "format": "table"

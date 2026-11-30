@@ -3,6 +3,10 @@
 # Backup health. Metric sources (checked against source, 2026-09-28):
 #   velero_*: Velero v1.18.2 pkg/metrics/metrics.go. InitSchedule seeds backup_last_status=1 and the
 #     attempt counters at startup; backup_last_successful_timestamp only appears after a success.
+#     A deleted schedule's backups keep repopulating backup_last_successful_timestamp after every
+#     Velero restart until their TTL expires (pricebuddy-daily, deleted 2026-11-17, alerted for a
+#     week). InitSchedule only seeds live schedules, so "and on (schedule) velero_backup_attempt_total"
+#     scopes the age alert to schedules that still exist.
 #   cnpg_pg_stat_archiver_*: CNPG default monitoring query pg_stat_archiver (primary only; -1 = never).
 #   barman_cloud_cloudnative_pg_io_*: Barman Cloud plugin v0.15 metrics, served on the instance :9187 endpoint.
 #     For plugin-method backups cnpg_collector_last_available_backup_timestamp stays 0 (verified on
@@ -37,7 +41,7 @@ spec:
             description: "The most recent backup from schedule {{ $labels.schedule }} ended Failed or PartiallyFailed. Check `velero backup describe` for the newest {{ $labels.schedule }} backup."
 
         - alert: VeleroBackupTooOld
-          expr: (time() - velero_backup_last_successful_timestamp{schedule!=""}) > 26 * 3600
+          expr: ((time() - velero_backup_last_successful_timestamp{schedule!=""}) > 26 * 3600) and on (schedule) velero_backup_attempt_total
           for: 30m
           labels:
             severity: warning
