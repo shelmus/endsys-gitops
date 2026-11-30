@@ -41,16 +41,6 @@ spec:
             link: https://github.com/shelmus/endsys-gitops
       endpoints:
         # External apps (public via Cloudflare)
-        - name: echo-server
-          enabled: true
-          group: external
-          url: https://echo.endsys.cloud
-          interval: 1m
-          client:
-            dns-resolver: tcp://1.1.1.1:53
-          conditions:
-            - "[CONNECTED] == true"
-            - "[STATUS] == 200"
         - name: flux-webhook
           enabled: true
           group: external
@@ -199,14 +189,6 @@ spec:
           conditions:
             - "[CONNECTED] == true"
             - "[STATUS] < 400"
-        - name: larder
-          enabled: true
-          group: internal
-          url: https://larder.endsys.cloud/healthz
-          interval: 1m
-          conditions:
-            - "[CONNECTED] == true"
-            - "[STATUS] == 200"
         - name: longhorn
           enabled: true
           group: internal
