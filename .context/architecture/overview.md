@@ -72,12 +72,10 @@ System design and infrastructure patterns for the endsys-gitops cluster.
 | Velero | velero | Cluster backup | - |
 | Gatus | gatus | Uptime monitoring | - |
 | kube-prometheus-stack | kube-prometheus-stack | Metrics, alerting, dashboards | - |
-| Pelican | pelican | Game server panel | - |
 | Garage | garage | Object storage (S3) | - |
 | Cloudflare Tunnel | network | Public ingress via Cloudflare | - |
 | Cloudflare DNS | network | External DNS (Cloudflare) | - |
 | k8s-gateway | network | Internal DNS for *.endsys.cloud | - |
-| Echo | network | HTTP echo test server | - |
 
 ## Dependency Chain
 
@@ -100,7 +98,7 @@ flux-system (bootstrap)
             ├── immich (depends on: cnpg-operator, external-secrets-stores, csi-driver-nfs)
             ├── kube-prometheus-stack (depends on: external-secrets-stores)
             ├── gatus
-            ├── pelican
+            ├── calagopus
             └── ...
 ```
 

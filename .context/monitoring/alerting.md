@@ -84,7 +84,7 @@ The Lyris game-server host uses ZFS, so the memory alert is intentionally ZFS-aw
 
 ### App Outage Alerts (`prometheusrule-apps.yaml`)
 
-Monitors namespaces: `immich`, `pocket-id`, `gatus`, `kube-prometheus-stack`, `n8n`, `pelican`
+Monitors namespaces: `immich`, `pocket-id`, `gatus`, `kube-prometheus-stack`, `n8n`
 
 | Alert | Condition | Severity | For |
 |-------|-----------|----------|-----|
@@ -147,7 +147,7 @@ spec:
 To include a new app namespace in the outage alerts, update the namespace regex in `prometheusrule-apps.yaml`:
 
 ```yaml
-namespace=~"immich|pocket-id|gatus|kube-prometheus-stack|n8n|pelican|new-app"
+namespace=~"immich|pocket-id|gatus|kube-prometheus-stack|n8n|new-app"
 ```
 
 ## Dependencies

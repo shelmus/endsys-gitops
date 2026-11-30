@@ -42,19 +42,14 @@ Current schedules:
 | `gatus-daily` | gatus | `0 2 * * *` (2 AM UTC) | 30 days |
 | `obsidian-livesync-daily` | obsidian-livesync | `0 2 * * *` (2 AM UTC) | 30 days |
 | `pocket-id-daily` | pocket-id | `0 2 * * *` (2 AM UTC) | 30 days |
-| `pelican-daily` | pelican | `0 2 * * *` (2 AM UTC) | 30 days |
 | `matrix-daily` | matrix | `0 2 * * *` (2 AM UTC) | 30 days |
 | `romm-daily` | romm | `45 2 * * *` (2:45 AM UTC) | 30 days |
-| `home-assistant-daily` | home-assistant | `0 2 * * *` (2 AM UTC) | 30 days |
 | `coder-daily` | coder | `15 2 * * *` (2:15 AM UTC) | 30 days |
 | `hindsight-daily` | hindsight | `20 2 * * *` (2:20 AM UTC) | 30 days |
-| `larder-daily` | larder | `25 2 * * *` (2:25 AM UTC) | 30 days |
-
-Not scheduled: `taxsale-monitor`. It is a CronJob, and file-system backup only captures volumes mounted by running pods (see `debt.md` TD-004).
 
 ### What the Backups Do Not Cover Yet
 
-- **Postgres is point-in-time only where the [CNPG Backup Standard](database/cnpg-backup-standard.md) is applied** (larder so far; status table there). For the others, a Velero file copy of a running CNPG `pgdata` volume is a live copy taken while Postgres writes. It is not captured at one instant, so it may not start cleanly (TD-013).
+- **Postgres is point-in-time only where the [CNPG Backup Standard](database/cnpg-backup-standard.md) is applied** (forgejo and netbird; status table there). For the others, a Velero file copy of a running CNPG `pgdata` volume is a live copy taken while Postgres writes. It is not captured at one instant, so it may not start cleanly (TD-013).
 - **Garage metadata lives in the cluster.** Garage's data blocks are on NFS, but its LMDB metadata is on the Longhorn volume `meta-garage-0`. Without the metadata, the blocks on NFS are unreadable (TD-014).
 - **No restore has been recorded.** A backup counts only after one restore test succeeds.
 
@@ -68,26 +63,9 @@ Not scheduled: `taxsale-monitor`. It is a CronJob, and file-system backup only c
 
 `podmonitor-cnpg.yaml` scrapes every CNPG instance.
 
-### Home Assistant Recovery Boundary
-
-Home Assistant has two complementary recovery layers:
-
-1. A fresh application-aware backup downloaded from Home Assistant is the
-   rollout gate. It captures the configuration and SQLite database through
-   Home Assistant's backup integration. Home Assistant decrypts UI downloads
-   on the fly, so store the downloaded archive as secret-bearing data with
-   restrictive permissions.
-2. The `home-assistant-daily` Velero schedule is supplemental disaster-recovery
-   coverage for namespace resources and the live PVC. Because Home Assistant
-   uses SQLite, this filesystem backup is crash-consistent at best; a
-   `Completed` Velero Backup does not prove application consistency or a
-   successful restore.
-
-Prefer the application-aware archive for configuration recovery. Use Velero
-when namespace/PVC recovery is required, and verify both the Backup and its
-volume-backup artifact before claiming coverage.
-
 ## Adding a Backup Schedule
+
+The examples below use Pelican, which was removed on 2026-11-30 (replaced by Calagopus). The steps apply to any app.
 
 ### Simple App (No Database Hooks)
 

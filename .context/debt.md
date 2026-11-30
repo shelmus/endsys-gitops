@@ -41,17 +41,17 @@ image: jez500/pricebuddy:latest
 
 ---
 
-### 4. Limited Velero Backup Schedules — Partial
+### 4. Limited Velero Backup Schedules — Resolved
 
 **Status**: Partial. The earlier schedules covered n8n, immich, gatus, obsidian-livesync and pocket-id. coder, hindsight and larder were added on 2026-09-28.
 
-**Remaining**: `taxsale-monitor` runs as a CronJob. File-system backup only captures volumes mounted by running pods, so its SQLite volume is not backed up. Either accept that the data can be regenerated, or move to CSI snapshot backups.
+**Resolved 2026-11-30**: the one remaining gap, `taxsale-monitor`, was removed from the cluster.
 
 ---
 
 ### 13. CNPG Clusters Without WAL Archiving — In Progress
 
-**Location**: 6 of 9 CNPG `Cluster` CRs (coder, hindsight, immich, matrix-mas, matrix-synapse, romm). larder is done (#372, drilled 2026-09-29). forgejo and netbird were created with backups from day one (2026-10-06); neither has a recorded restore drill. Live status: `scripts/cnpg-backup-scaffold.py --audit`.
+**Location**: 6 of 9 CNPG `Cluster` CRs (coder, hindsight, immich, matrix-mas, matrix-synapse, romm). larder was the pilot (#372, drilled 2026-09-29) and was removed on 2026-11-30. forgejo and netbird were created with backups from day one (2026-10-06); neither has a recorded restore drill. Live status: `scripts/cnpg-backup-scaffold.py --audit`.
 
 **Issue**: No `spec.plugins`, no `ScheduledBackup`, and no WAL archiving. Velero copies `pgdata` while Postgres is live.
 
@@ -208,7 +208,7 @@ Migration to External Secrets should focus on app-specific secrets, not cluster-
 |----|-------|----------|--------|
 | TD-002 | Pricebuddy latest tag (Pelican resolved) | High | **Resolved** (app removed 2026-11) |
 | TD-003 | Single-instance CNPG | Medium | Open |
-| TD-004 | Limited Velero schedules (taxsale-monitor remaining) | Medium | Partial |
+| TD-004 | Limited Velero schedules | Medium | **Resolved** (taxsale-monitor removed 2026-11-30) |
 | TD-005 | Manual Immich PV | Medium | Open |
 | TD-006 | Velero SOPS secret | Low | **Resolved** |
 | TD-007 | n8n HTTPRoute missing | Low | Open |
