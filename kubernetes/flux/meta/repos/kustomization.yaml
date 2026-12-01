@@ -24,7 +24,6 @@ resources:
   - ./dragonfly.yaml
   - ./matrix-stack.yaml
   - ./coder.yaml
-  - ./pajikos.yaml
   - ./firecrawl.yaml
   - ./hindsight.yaml
   - ./forgejo.yaml

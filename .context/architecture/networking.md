@@ -124,17 +124,6 @@ Ingress path for all public-facing apps. Runs `cloudflared` connecting to Cloudf
 - **Config**: mounted from ConfigMap (`cloudflare-tunnel-configmap`)
 - **Secrets**: tunnel credentials from SOPS-encrypted secret
 
-## Echo Server
-
-**Location**: `kubernetes/apps/network/echo/`
-
-HTTP echo server for testing external connectivity. Exposed on the `external` gateway at `echo.endsys.cloud`.
-
-- **Image**: `ghcr.io/mendhak/http-https-echo:39`
-- **Depends on**: cloudflare-tunnel
-- **Prometheus metrics**: enabled
-- Monitored by Gatus as a health check target
-
 ## cert-manager
 
 **Location**: `kubernetes/apps/cert-manager/`

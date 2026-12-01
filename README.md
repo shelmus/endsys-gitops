@@ -44,7 +44,6 @@ Exposure is derived from active `HTTPRoute` resources and Helm chart route confi
 | garage | garage | — | S3-compatible object storage |
 | gatus | gatus | external | Uptime monitoring |
 | hindsight | hindsight | internal | — |
-| home-assistant | home-assistant | internal | Home automation |
 | immich | immich | external | Photo management |
 | kube-prometheus-stack | kube-prometheus-stack | internal | Metrics, alerting, and dashboards |
 | kube-system | cilium | — | CNI and Gateway API implementation |
@@ -55,7 +54,6 @@ Exposure is derived from active `HTTPRoute` resources and Helm chart route confi
 | kube-system | snapshot-controller | — | CSI snapshot controller |
 | kube-system | csi-driver-nfs | — | NFS storage driver |
 | kube-system | gpu-device-plugin | — | GPU device plugin |
-| larder | larder | internal | — |
 | longhorn-system | longhorn-system | internal | Distributed block storage |
 | manatable | manatable | external | — |
 | matrix | matrix | external | Matrix services |
@@ -63,12 +61,9 @@ Exposure is derived from active `HTTPRoute` resources and Helm chart route confi
 | network | cloudflare-dns | — | Public DNS records |
 | network | cloudflare-tunnel | — | Public ingress tunnel |
 | network | k8s-gateway | — | In-cluster DNS for routed services |
-| network | echo | external | HTTP connectivity test service |
 | obsidian-livesync | obsidian-livesync | external | Obsidian synchronization |
-| pelican | pelican | internal | Game server panel |
 | pocket-id | pocket-id | external | OIDC identity provider |
 | romm | romm | internal | ROM management |
-| taxsale-monitor | taxsale-monitor | — | Tax-sale monitoring |
 | velero | velero | — | Cluster backup and restore |
 
 
