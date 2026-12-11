@@ -24,3 +24,4 @@ resources:
   - ./firecrawl.yaml
   - ./hindsight.yaml
   - ./forgejo.yaml
+  - ./sure.yaml

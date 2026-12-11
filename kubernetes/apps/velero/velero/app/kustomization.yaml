@@ -17,3 +17,4 @@ resources:
   - ./schedules/forgejo-schedule.yaml
   - ./schedules/netbird-schedule.yaml
   - ./schedules/calagopus-schedule.yaml
+  - ./schedules/sure-schedule.yaml

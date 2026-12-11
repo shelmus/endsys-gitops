@@ -68,6 +68,7 @@ System design and infrastructure patterns for the endsys-gitops cluster.
 |-----|-----------|---------|----------|
 | Immich | immich | Photo management | CNPG + Dragonfly |
 | PocketID | pocket-id | OIDC identity provider | SQLite (Longhorn PVC) |
+| [Sure](../apps/sure.md) | sure | Internal personal finance; MCP through Pipelock | CNPG + Dragonfly |
 | Velero | velero | Cluster backup | - |
 | Gatus | gatus | Uptime monitoring | - |
 | kube-prometheus-stack | kube-prometheus-stack | Metrics, alerting, dashboards | - |
@@ -154,6 +155,7 @@ flux-system (bootstrap)
 | kube-prometheus-stack | HTTP | prometheus-community.github.io/helm-charts | Monitoring |
 | longhorn | HTTP | charts.longhorn.io | Longhorn storage |
 | garage | Git | git.deuxfleurs.fr/Deuxfleurs/garage (tag v1.3.1, path script/helm/garage) | Garage |
+| sure | HTTP | we-promise.github.io/sure | Sure |
 | twin | HTTP | twin.github.io/helm-charts | Gatus |
 | vmware-tanzu | HTTP | vmware-tanzu.github.io/helm-charts | Velero |
 

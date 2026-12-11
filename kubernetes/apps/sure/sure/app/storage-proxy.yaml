@@ -1,0 +1,17 @@
+---
+# Serve Active Storage files (uploaded statements, attachments, logos) through
+# Rails instead of redirecting the browser to Garage. The Garage endpoint
+# (garage.garage.svc) resolves only inside the cluster, so redirect mode breaks
+# every download from the LAN. Proxy mode streams the file through the web pod;
+# nothing new is exposed.
+#
+# Rails reads config.active_storage.resolve_model_to_route in an after_initialize
+# hook (activestorage/lib/active_storage/engine.rb, "active_storage.configs"),
+# which runs after config/initializers, so setting it here takes effect.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sure-storage-proxy
+data:
+  zz_active_storage_proxy.rb: |
+    Rails.application.config.active_storage.resolve_model_to_route = :rails_storage_proxy

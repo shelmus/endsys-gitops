@@ -84,7 +84,7 @@ The Lyris game-server host uses ZFS, so the memory alert is intentionally ZFS-aw
 
 ### App Outage Alerts (`prometheusrule-apps.yaml`)
 
-Monitors namespaces: `immich`, `pocket-id`, `gatus`, `kube-prometheus-stack`, `n8n`
+Monitors namespaces: `immich`, `pocket-id`, `gatus`, `kube-prometheus-stack`, `n8n`, `sure`
 
 | Alert | Condition | Severity | For |
 |-------|-----------|----------|-----|

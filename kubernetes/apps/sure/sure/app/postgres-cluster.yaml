@@ -1,0 +1,23 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: sure-postgres
+spec:
+  instances: 1
+  # A single-instance PDB blocks node drains. Re-enable when instances > 1.
+  enablePDB: false
+  imageName: ghcr.io/cloudnative-pg/postgresql:16.9
+  bootstrap:
+    initdb:
+      database: sure
+      owner: sure
+  storage:
+    storageClass: longhorn
+    size: 10Gi
+  # WAL archiving + base backups via the Barman Cloud plugin (see cnpg-backup-sure-postgres.yaml).
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: sure-objectstore
