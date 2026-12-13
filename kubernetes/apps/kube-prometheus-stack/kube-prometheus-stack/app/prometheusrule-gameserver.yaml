@@ -79,3 +79,22 @@ spec:
           annotations:
             summary: "Game server disk usage above 85%"
             description: "Game server root filesystem usage is at {{ $value | humanize }}% for more than 5 minutes."
+
+    - name: gameserver-games
+      rules:
+        # Fires once per outage: a game's Gatus TCP check has failed for 10 minutes
+        # after being up within the last hour. Servers that are deliberately left
+        # stopped stop matching after an hour and don't page forever. Calagopus
+        # restarts crashes within ~60 s, so a normal crash or nightly restart
+        # recovers before this fires. Mimir polls Alertmanager and investigates.
+        - alert: MinecraftServerDown
+          expr: |
+            max by (name) (gatus_results_endpoint_success{group="games"}) == 0
+            and on(name)
+            max by (name) (max_over_time(gatus_results_endpoint_success{group="games"}[1h])) == 1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Game server {{ $labels.name }} has been down for 10 minutes"
+            description: "Gatus can't connect to {{ $labels.name }} and it hasn't come back within 10 minutes of going down. Calagopus normally restarts a crashed server within about a minute, so this is a crash loop, a failed start, or a deliberate stop. Mimir investigates and reports in Discord #yggdrasil."
