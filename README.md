@@ -33,6 +33,7 @@ Exposure is derived from active `HTTPRoute` resources and Helm chart route confi
 
 | Namespace | App | Exposure | Purpose |
 | --- | --- | --- | --- |
+| calagopus | calagopus | internal | Game server management panel |
 | cert-manager | cert-manager | — | TLS certificate management |
 | cnpg-system | cnpg-operator | — | PostgreSQL operator |
 | coder | coder | external | Development environments |
@@ -41,9 +42,11 @@ Exposure is derived from active `HTTPRoute` resources and Helm chart route confi
 | firecrawl | firecrawl | internal | Web crawling service |
 | flux-system | flux-instance | external | Flux instance and GitHub webhook receiver |
 | flux-system | flux-operator | — | Flux lifecycle management |
+| forgejo | forgejo | external | Self-hosted Git forge |
+| forgejo-runner | forgejo-runner | — | Forgejo Actions runner |
 | garage | garage | — | S3-compatible object storage |
 | gatus | gatus | external | Uptime monitoring |
-| hindsight | hindsight | internal | — |
+| hindsight | hindsight | internal | Long-term agent memory |
 | immich | immich | external | Photo management |
 | kube-prometheus-stack | kube-prometheus-stack | internal | Metrics, alerting, and dashboards |
 | kube-system | cilium | — | CNI and Gateway API implementation |
@@ -53,11 +56,10 @@ Exposure is derived from active `HTTPRoute` resources and Helm chart route confi
 | kube-system | spegel | — | Image distribution |
 | kube-system | snapshot-controller | — | CSI snapshot controller |
 | kube-system | csi-driver-nfs | — | NFS storage driver |
-| kube-system | gpu-device-plugin | — | GPU device plugin |
 | longhorn-system | longhorn-system | internal | Distributed block storage |
-| manatable | manatable | external | — |
+| manatable | manatable | external | Tabletop MTG room server |
 | matrix | matrix | external | Matrix services |
-| n8n | n8n | internal | Workflow automation |
+| netbird | netbird | external | Self-hosted WireGuard mesh VPN |
 | network | cloudflare-dns | — | Public DNS records |
 | network | cloudflare-tunnel | — | Public ingress tunnel |
 | network | k8s-gateway | — | In-cluster DNS for routed services |

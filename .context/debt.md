@@ -4,23 +4,9 @@ Known technical debt and areas requiring attention.
 
 ## High Priority
 
-### 2. Pricebuddy Using `latest` Image Tag
+### 2. ~~Pricebuddy Using `latest` Image Tag~~ — Resolved
 
-**Location**: `kubernetes/apps/pricebuddy/pricebuddy/app/deployment.yaml:40`
-
-**Issue**:
-```yaml
-image: jez500/pricebuddy:latest
-```
-
-**Risk**:
-- Non-reproducible deployments
-- Silent breaking changes
-- No rollback capability
-
-**Recommended Fix**: Pin to specific version tag when available.
-
-> **Note**: Pelican previously had this same issue — resolved by pinning to a release tag (currently `v1.0.0-beta38`, matched to Wings `v1.0.0-beta29`).
+**Status**: Resolved — PriceBuddy was removed from the cluster in 2026-11 (no manifests in repo; empty `pricebuddy` namespace remains live-only pending manual deletion). Pelican was also retired in 2026-11-30 and replaced by Calagopus.
 
 ---
 
@@ -73,13 +59,9 @@ image: jez500/pricebuddy:latest
 
 ---
 
-### 16. PriceBuddy MySQL Hook Does Not Hold the Lock
+### 16. ~~PriceBuddy MySQL Hook Does Not Hold the Lock~~ — Resolved
 
-**Location**: `kubernetes/apps/velero/velero/app/schedules/pricebuddy-schedule.yaml`
-
-**Issue**: The pre-hook runs `FLUSH TABLES WITH READ LOCK; SELECT SLEEP(5)` in the background and exits after `sleep 2`. The lock is released before Velero copies the volume, and a read lock doesn't make InnoDB's files consistent on disk anyway.
-
-**Recommended Fix**: Run `mysqldump --single-transaction` into a backed-up path as the pre-hook, and back up the dump.
+**Status**: Resolved — PriceBuddy was removed from the cluster in 2026-11.
 
 ---
 
@@ -122,28 +104,15 @@ image: jez500/pricebuddy:latest
 
 ---
 
-### 7. n8n HTTPRoute Commented Out
+### 7. ~~n8n HTTPRoute Commented Out~~ — Resolved
 
-**Location**: `kubernetes/apps/n8n/n8n/app/helmrelease.yaml:32-56`
-
-**Issue**: Ingress configuration is commented out; app not publicly accessible.
-
-**Recommended Fix**: Configure HTTPRoute or document as intentional.
+**Status**: Resolved 2026-12-13 — n8n retired and removed from the repository.
 
 ---
 
-### 8. Pricebuddy Init Container Workaround
+### 8. ~~Pricebuddy Init Container Workaround~~ — Resolved
 
-**Location**: `kubernetes/apps/pricebuddy/pricebuddy/app/deployment.yaml`
-
-**Issue**: Uses init container to wait for database:
-```yaml
-command: ['sh', '-c', 'until nc -z pricebuddy-database 3306; do sleep 1; done']
-```
-
-**Risk**: Manual ordering instead of proper dependency management.
-
-**Recommended Fix**: Consider using CNPG with proper startup probes.
+**Status**: Resolved — PriceBuddy was removed from the cluster in 2026-11.
 
 ---
 
@@ -211,7 +180,7 @@ Migration to External Secrets should focus on app-specific secrets, not cluster-
 | TD-004 | Limited Velero schedules | Medium | **Resolved** (taxsale-monitor removed 2026-11-30) |
 | TD-005 | Manual Immich PV | Medium | Open |
 | TD-006 | Velero SOPS secret | Low | **Resolved** |
-| TD-007 | n8n HTTPRoute missing | Low | Open |
+| TD-007 | n8n HTTPRoute missing | Low | **Resolved** (n8n retired 2026-12-13) |
 | TD-008 | Pricebuddy init workaround | Low | **Resolved** (app removed 2026-11) |
 | TD-010 | VolSync not consistent | Medium | Superseded |
 | TD-011 | SOPS still widely used | Low | Open |

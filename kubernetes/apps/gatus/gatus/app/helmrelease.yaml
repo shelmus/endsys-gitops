@@ -173,14 +173,6 @@ spec:
           conditions:
             - "[CONNECTED] == true"
             - "[STATUS] < 400"
-        - name: n8n
-          enabled: true
-          group: internal
-          url: https://n8n.endsys.cloud
-          interval: 1m
-          conditions:
-            - "[CONNECTED] == true"
-            - "[STATUS] < 400"
         - name: longhorn
           enabled: true
           group: internal
