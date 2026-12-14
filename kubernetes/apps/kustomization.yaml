@@ -22,7 +22,6 @@ resources:
   - ./longhorn-system
   - ./manatable
   - ./matrix
-  - ./n8n
   - ./netbird
   - ./network
   - ./obsidian-livesync
