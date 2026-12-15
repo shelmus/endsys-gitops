@@ -76,6 +76,7 @@ spec:
         ONBOARDING_STATE: "open"  # Sean closes onboarding after the first login.
         ASSISTANT_TYPE: mcp_only
         APP_DOMAIN: money.endsys.cloud
+        APP_URL: https://money.endsys.cloud  # Pipelock forwards to http://sure:80; without this Sure's MCP 401 points OAuth clients at https://sure:80.
         MCP_USER_EMAIL: sean@endsys.cloud
         OPENAI_URI_BASE: http://10.127.0.4:11434/v1
         OPENAI_MODEL: gemma4:26b
@@ -140,6 +141,7 @@ spec:
         action: block
         rules:
           # Review this against upstream tools/list for every Sure upgrade.
-          - name: deny-ledger-writes
-            toolPattern: '^(create_transaction|delete_transaction|import_bank_statement|set_opening_balance|delete_category|create_goal|update_budget|match_transfer|unmatch_transfer|update_transfer|review_transfer|upload_account_statement|record_valuation|create_bill|update_bill|record_bill_payment)$'
+          # Sean (2026-12-15): MCP clients may write; only the two permanent deletes stay blocked.
+          - name: deny-permanent-deletes
+            toolPattern: '^(delete_transaction|delete_category)$'
             action: block

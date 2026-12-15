@@ -10,7 +10,7 @@ The Gateway routes MCP through Pipelock; a pod that can access the web Service d
 
 ## MCP upgrade gate
 
-On every Sure chart **or** image bump, diff the [documented MCP tool list](https://docs.sure.am/development/mcp) and have Ledger compare the new release's `tools/list` with the previous reviewed inventory. Update the anchored denylist in `helmrelease.yaml` before upgrading if any ledger-writing tool was added or renamed. Session binding blocks unknown tools within a session; it is not a release-wide allowlist. After rollout Ledger verifies a read and an allowed tidy-up write, and verifies that prohibited writes are refused without sharing finance data.
+On every Sure chart **or** image bump, diff the [documented MCP tool list](https://docs.sure.am/development/mcp) and have Ledger compare the new release's `tools/list` with the previous reviewed inventory. Update the anchored denylist in `helmrelease.yaml` before upgrading if any permanent-delete tool was added or renamed (as of 2026-12-15 Sean allows MCP writes; only `delete_transaction` and `delete_category` are blocked). Session binding blocks unknown tools within a session; it is not a release-wide allowlist. After rollout Ledger verifies a read and an allowed tidy-up write, and verifies that the blocked deletes are refused without sharing finance data.
 
 ## Before merge and first login
 
