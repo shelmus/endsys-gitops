@@ -123,7 +123,7 @@ echo "=================================================================="
 cat <<'TXT'
   https://auth.endsys.cloud -> Administration -> OIDC Clients -> Add OIDC Client:
     Name:           Sure
-    Callback URL:   https://sure.endsys.cloud/auth/openid_connect/callback
+    Callback URL:   https://money.endsys.cloud/auth/openid_connect/callback
     Public client:  off   (Sure keeps a client secret)
     PKCE:           on    (Sure sends PKCE)
     Allowed groups: your own group only

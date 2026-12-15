@@ -1,6 +1,6 @@
 # Sure
 
-Sure is internal-only at `https://sure.endsys.cloud` (LAN, and NetBird once the internal route and DNS are available there). The internal Gateway routes MCP through Pipelock and everything else to Sure web. The in-app chat is disabled (`ASSISTANT_TYPE=mcp_only`); Sidekiq can still use local Ollama for background categorization. Sure uses CNPG for PostgreSQL, authenticated Dragonfly for Sidekiq and cache, and Garage `sure-storage` for uploads.
+Sure is internal-only at `https://money.endsys.cloud` (LAN, and NetBird once the internal route and DNS are available there). The internal Gateway routes MCP through Pipelock and everything else to Sure web. The in-app chat is disabled (`ASSISTANT_TYPE=mcp_only`); Sidekiq can still use local Ollama for background categorization. Sure uses CNPG for PostgreSQL, authenticated Dragonfly for Sidekiq and cache, and Garage `sure-storage` for uploads.
 
 ## Finance boundary
 
@@ -14,7 +14,7 @@ On every Sure chart **or** image bump, diff the [documented MCP tool list](https
 
 ## Before merge and first login
 
-- `MCP_USER_EMAIL` is `sean@endsys.cloud`, Sean's Sure login. Register a Pocket ID client "Sure", restricted to Sean's group, PKCE on (Sure sends it), with callback `https://sure.endsys.cloud/auth/openid_connect/callback` (the legacy **env-based** provider named `openid_connect`; database-backed providers use their own provider ID in this path). Pocket ID generates the client ID, so it lives in Bitwarden (`sure-oidc-client-id`) rather than Git.
+- `MCP_USER_EMAIL` is `sean@endsys.cloud`, Sean's Sure login. Register a Pocket ID client "Sure", restricted to Sean's group, PKCE on (Sure sends it), with callback `https://money.endsys.cloud/auth/openid_connect/callback` (the legacy **env-based** provider named `openid_connect`; database-backed providers use their own provider ID in this path). Pocket ID generates the client ID, so it lives in Bitwarden (`sure-oidc-client-id`) rather than Git.
 - Run `scripts/sure-secrets.sh` outside the agent. It creates Garage bucket `sure-storage` with its own read/write key and `cnpg-sure` with read/write and read-only keys, generates the random values, and prints each value next to its Bitwarden name. Put them in the `endsys-gitops` Bitwarden Secrets Manager project under these exact names:
 
 | Purpose | Entries |

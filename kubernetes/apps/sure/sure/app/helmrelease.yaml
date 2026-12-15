@@ -75,7 +75,7 @@ spec:
         SELF_HOSTED: "true"
         ONBOARDING_STATE: "open"  # Sean closes onboarding after the first login.
         ASSISTANT_TYPE: mcp_only
-        APP_DOMAIN: sure.endsys.cloud
+        APP_DOMAIN: money.endsys.cloud
         MCP_USER_EMAIL: sean@endsys.cloud
         OPENAI_URI_BASE: http://10.127.0.4:11434/v1
         OPENAI_MODEL: gemma4:26b
@@ -91,7 +91,7 @@ spec:
         GENERIC_S3_FORCE_PATH_STYLE: "true"
         AUTH_PROVIDERS_SOURCE: yaml  # The bundled auth.yml reads the OIDC_* env vars.
         OIDC_ISSUER: https://auth.endsys.cloud
-        OIDC_REDIRECT_URI: https://sure.endsys.cloud/auth/openid_connect/callback
+        OIDC_REDIRECT_URI: https://money.endsys.cloud/auth/openid_connect/callback
 
     web:
       resources:
