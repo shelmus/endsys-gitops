@@ -1,0 +1,145 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: sure
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: sure
+      version: 2026.12.9
+      sourceRef:
+        kind: HelmRepository
+        name: sure
+        namespace: flux-system
+  dependsOn:
+    - name: dragonfly
+  install:
+    remediation:
+      retries: 3
+  values:
+    image:
+      tag: "2026.12.9"
+    cnpg:
+      enabled: false
+      cluster:
+        enabled: false
+    redisOperator:
+      enabled: false
+      managed:
+        enabled: false  # The chart can emit Redis CRs without installing the operator.
+    redisSimple:
+      enabled: false
+
+    rails:
+      existingSecret: sure-secrets
+      extraEnvVars:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: sure-postgres-app
+              key: uri
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: sure-dragonfly-password
+              key: REDIS_URL
+        - name: MCP_API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: sure-secrets
+              key: MCP_API_TOKEN
+        - name: OIDC_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              name: sure-secrets
+              key: OIDC_CLIENT_ID
+        - name: OIDC_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: sure-secrets
+              key: OIDC_CLIENT_SECRET
+        - name: GENERIC_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: sure-secrets
+              key: GENERIC_S3_ACCESS_KEY_ID
+        - name: GENERIC_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: sure-secrets
+              key: GENERIC_S3_SECRET_ACCESS_KEY
+      settings:
+        SELF_HOSTED: "true"
+        ONBOARDING_STATE: "open"  # Sean closes onboarding after the first login.
+        ASSISTANT_TYPE: mcp_only
+        APP_DOMAIN: money.endsys.cloud
+        MCP_USER_EMAIL: sean@endsys.cloud
+        OPENAI_URI_BASE: http://10.127.0.4:11434/v1
+        OPENAI_MODEL: gemma4:26b
+        OPENAI_ACCESS_TOKEN: "ollama"  # Dummy token; Ollama ignores it.
+        LLM_CONTEXT_WINDOW: "32768"
+        OPENAI_REQUEST_TIMEOUT: "300"
+        OPENAI_SUPPORTS_PDF_PROCESSING: "false"
+        RAILS_AI_MAX_THREADS: "1"
+        ACTIVE_STORAGE_SERVICE: generic_s3
+        GENERIC_S3_BUCKET: sure-storage
+        GENERIC_S3_ENDPOINT: http://garage.garage.svc:3900
+        GENERIC_S3_REGION: garage
+        GENERIC_S3_FORCE_PATH_STYLE: "true"
+        AUTH_PROVIDERS_SOURCE: yaml  # The bundled auth.yml reads the OIDC_* env vars.
+        OIDC_ISSUER: https://auth.endsys.cloud
+        OIDC_REDIRECT_URI: https://money.endsys.cloud/auth/openid_connect/callback
+
+    web:
+      resources:
+        requests:
+          cpu: 100m
+          memory: 512Mi
+        limits:
+          memory: 1Gi
+      extraVolumes: &storageProxyVolumes
+        - name: storage-proxy
+          configMap:
+            name: sure-storage-proxy
+      extraVolumeMounts: &storageProxyMounts
+        - name: storage-proxy
+          mountPath: /rails/config/initializers/zz_active_storage_proxy.rb
+          subPath: zz_active_storage_proxy.rb
+          readOnly: true
+    worker:
+      resources:
+        requests:
+          cpu: 100m
+          memory: 512Mi
+        limits:
+          memory: 1Gi
+      extraVolumes: *storageProxyVolumes  # Same URL behaviour for links built in jobs.
+      extraVolumeMounts: *storageProxyMounts
+    migrations:
+      strategy: job
+    serviceMonitor:
+      enabled: false  # Sure Rails does not serve /metrics; use Gatus and the Sidekiq exporter.
+
+    pipelock:
+      enabled: true  # Keep the chart's digest-pinned image.
+      mode: balanced
+      forwardProxy:
+        enabled: false  # MCP reverse proxy only; Rails reaches Ollama, Garage and SimpleFIN directly.
+      mcpProxy:
+        upstream: ""  # Chart resolves http://sure:80/mcp.
+      serviceMonitor:
+        enabled: true
+      mcpSessionBinding:
+        enabled: true
+        unknownToolAction: block
+      mcpToolPolicy:
+        enabled: true
+        action: block
+        rules:
+          # Review this against upstream tools/list for every Sure upgrade.
+          - name: deny-ledger-writes
+            toolPattern: '^(create_transaction|delete_transaction|import_bank_statement|set_opening_balance|delete_category|create_goal|update_budget|match_transfer|unmatch_transfer|update_transfer|review_transfer|upload_account_statement|record_valuation|create_bill|update_bill|record_bill_payment)$'
+            action: block

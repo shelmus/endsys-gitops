@@ -46,6 +46,7 @@ Current schedules:
 | `romm-daily` | romm | `45 2 * * *` (2:45 AM UTC) | 30 days |
 | `coder-daily` | coder | `15 2 * * *` (2:15 AM UTC) | 30 days |
 | `hindsight-daily` | hindsight | `20 2 * * *` (2:20 AM UTC) | 30 days |
+| `sure-daily` | sure | `25 2 * * *` (2:25 AM UTC) | 30 days |
 
 ### What the Backups Do Not Cover Yet
 

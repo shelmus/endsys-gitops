@@ -181,6 +181,14 @@ spec:
           conditions:
             - "[CONNECTED] == true"
             - "[STATUS] < 400"
+        - name: sure
+          enabled: true
+          group: internal
+          url: https://money.endsys.cloud/up
+          interval: 1m
+          conditions:
+            - "[CONNECTED] == true"
+            - "[STATUS] == 200"
         # Host TLS outside the cluster. The Lyris Wings cert is issued by
         # certbot on the host (dns-cloudflare), not cert-manager, so this probe
         # is the only thing feeding the EndpointCertificate* alerts for it.

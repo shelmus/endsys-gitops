@@ -27,5 +27,6 @@ resources:
   - ./obsidian-livesync
   - ./pocket-id
   - ./romm
+  - ./sure
   - ./velero
   - ./hindsight

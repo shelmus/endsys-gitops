@@ -66,6 +66,7 @@ Exposure is derived from active `HTTPRoute` resources and Helm chart route confi
 | obsidian-livesync | obsidian-livesync | external | Obsidian synchronization |
 | pocket-id | pocket-id | external | OIDC identity provider |
 | romm | romm | internal | ROM management |
+| sure | [Sure](.context/apps/sure.md) | internal | Personal finance; MCP through Pipelock |
 | velero | velero | — | Cluster backup and restore |
 
 

@@ -13,7 +13,7 @@ spec:
       rules:
         - alert: AppPodNotReady
           expr: |
-            kube_pod_status_ready{condition="true", namespace=~"immich|pocket-id|gatus|kube-prometheus-stack"} == 0
+            kube_pod_status_ready{condition="true", namespace=~"immich|pocket-id|gatus|kube-prometheus-stack|sure"} == 0
           for: 5m
           labels:
             severity: warning
@@ -23,7 +23,7 @@ spec:
 
         - alert: AppDeploymentUnavailable
           expr: |
-            kube_deployment_status_replicas_available{namespace=~"immich|pocket-id|gatus|kube-prometheus-stack"} == 0
+            kube_deployment_status_replicas_available{namespace=~"immich|pocket-id|gatus|kube-prometheus-stack|sure"} == 0
           for: 5m
           labels:
             severity: critical
@@ -33,10 +33,32 @@ spec:
 
         - alert: AppHelmReleaseFailed
           expr: |
-            gotk_reconcile_condition{type="Ready", status="False", kind="HelmRelease", namespace=~"immich|pocket-id|gatus|kube-prometheus-stack"} == 1
+            gotk_reconcile_condition{type="Ready", status="False", kind="HelmRelease", namespace=~"immich|pocket-id|gatus|kube-prometheus-stack|sure"} == 1
           for: 5m
           labels:
             severity: critical
           annotations:
             summary: "HelmRelease {{ $labels.name }} has failed"
             description: "HelmRelease {{ $labels.name }} in namespace {{ $labels.namespace }} has been in a failed state for more than 5 minutes."
+
+    - name: sure
+      rules:
+        - alert: SureSidekiqQueueLatencyHigh
+          expr: max(sidekiq_queue_latency_seconds{namespace="sure",name="default"}) > 1800
+          for: 15m
+          labels:
+            severity: warning
+            namespace: sure
+          annotations:
+            summary: "Sure's default Sidekiq queue is delayed"
+            description: "The oldest job in Sure's default queue has been waiting over 30 minutes for at least 15 minutes."
+
+        - alert: SureSidekiqDeadGrowing
+          # The dead set is a gauge (jobs can leave it), not a counter.
+          expr: max(delta(sidekiq_dead_jobs{namespace="sure"}[1h])) > 0
+          labels:
+            severity: warning
+            namespace: sure
+          annotations:
+            summary: "Sure's Sidekiq dead set is growing"
+            description: "Sure has more dead Sidekiq jobs than an hour ago. Have the app owner investigate failed jobs."
