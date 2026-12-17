@@ -23,6 +23,12 @@ spec:
       name: hindsight-postgres-app
       valuesKey: password
       targetPath: postgresql.external.password
+    # Gemini API key from Bitwarden (see externalsecret.yaml). Lands in the
+    # chart-managed Secret and reaches the pod via secretKeyRef.
+    - kind: Secret
+      name: hindsight-llm
+      valuesKey: HINDSIGHT_API_LLM_API_KEY
+      targetPath: api.secrets.HINDSIGHT_API_LLM_API_KEY
   values:
     postgresql:
       enabled: false
@@ -39,10 +45,15 @@ spec:
       strategy:
         type: Recreate
       env:
-        HINDSIGHT_API_LLM_PROVIDER: "ollama"
-        HINDSIGHT_API_LLM_BASE_URL: "http://10.127.0.4:11434/v1"
-        HINDSIGHT_API_LLM_MODEL: "gemma4:26b"
-        HINDSIGHT_API_LLM_MAX_CONCURRENT: "1"
+        # Cloud LLM so yggdrasil's GPU is free for local-model experiments.
+        # Gemini (Sean's choice: existing Google credits). gemini-3.8-flash is the
+        # provider default; Hindsight uses Gemini's Batch API and prompt caching.
+        # Concurrency 2 stays under per-minute quotas. Rollback: restore
+        # provider "ollama", base URL http://10.127.0.4:11434/v1, model
+        # gemma4:26b, max concurrent 1.
+        HINDSIGHT_API_LLM_PROVIDER: "gemini"
+        HINDSIGHT_API_LLM_MODEL: "gemini-3.8-flash"
+        HINDSIGHT_API_LLM_MAX_CONCURRENT: "2"
         HINDSIGHT_API_ENABLE_OBSERVATIONS: "false"
         HINDSIGHT_API_VECTOR_EXTENSION: "pgvector"
         HINDSIGHT_API_LLM_TEMPERATURE: "none"
