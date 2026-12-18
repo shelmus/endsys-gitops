@@ -4,7 +4,7 @@ Sure is internal-only at `https://money.endsys.cloud` (LAN, and NetBird once the
 
 ## Finance boundary
 
-Ledger is the only agent permitted to use Sure MCP. Mimir never reads Sure logs, execs into its pods, queries its database, opens its backups, or calls its MCP endpoint. Mimir checks only `/up` via Gatus, aggregate Prometheus metrics and Kubernetes object status. Before giving Ledger the token, Sean or Ledger must confirm that Ledger does not retain financial content in shared Hindsight memory. Do not paste financial content or credentials in tooling output or chat.
+Two agents use Sure MCP, each with its own credentials: Ledger (legacy env token) and Mimir (its own OAuth client; Sean's choice, 2026-12-15). Pipelock's tool policy applies to both alike. Neither copies raw transactions, balances or account numbers into notes, memory or skills. Mimir never reads Sure logs, execs into its pods, queries its database or opens its backups; for health it uses `/up` via Gatus, aggregate Prometheus metrics and Kubernetes object status. Do not paste financial content or credentials in tooling output or chat.
 
 The Gateway routes MCP through Pipelock; a pod that can access the web Service directly is not protected by the HTTPRoute. Do not expose the web Service through any other route. Sure validates the bearer token upstream; Pipelock passes it through rather than consuming it as a listener token. Keep preview features off and restrict the Pocket ID client to Sean's group.
 
