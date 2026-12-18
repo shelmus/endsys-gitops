@@ -15,3 +15,5 @@ resources:
   - ./grafana-dashboard-gameserver.yaml
   - ./grafana-dashboard-cluster.yaml
   - ./grafana-dashboard-homelab-overview.yaml
+  - ./grafana-dashboard-hosts.yaml
+  - ./grafana-dashboard-k8s-resources.yaml
