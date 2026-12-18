@@ -26,7 +26,8 @@ DS = {"type": "prometheus", "uid": "$datasource"}
 
 # Physical NICs / filesystems / disks.
 NIC = 'device=~"en.*|eth.*|wl.*"'
-FS = 'fstype!~"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs"'
+# Local filesystems only: network mounts (yggdrasil mounts Lyris's vault over NFS) would count a disk twice.
+FS = 'fstype!~"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs|nfs.*|cifs|smb.*"'
 PHYS_DISK = '* on (instance, device) group_left (model) node_disk_info{model!="VIRTUAL-DISK"}'
 NAME = "* on (instance) group_left (nodename) node_uname_info"
 RUNNING = '* on (namespace, pod) group_left () (kube_pod_status_phase{phase=~"Pending|Running"} == 1)'
@@ -247,8 +248,9 @@ def hosts():
         tgt(f"rate(node_pressure_io_waiting_seconds_total{{{H}}}[$__rate_interval]) * 100", "io", "C"),
     ], "percent", minv=0, fill=0, desc="Time at least one task waited on the resource. Sustained memory pressure is the real out-of-RAM signal."), 8, 8)
 
-    b.add(bargauge("Disk space used", f"100 * (1 - node_filesystem_avail_bytes{{{H}, {FS}}} / node_filesystem_size_bytes{{{H}, {FS}}})",
-                   legend="{{mountpoint}}"), 8, 8)
+    # One bar per device: btrfs subvolumes (yggdrasil) mount the same partition several times.
+    b.add(bargauge("Disk space used", f"max by (device, fstype) (100 * (1 - node_filesystem_avail_bytes{{{H}, {FS}}} / node_filesystem_size_bytes{{{H}, {FS}}}))",
+                   legend="{{device}} ({{fstype}})", desc="One bar per partition or pool; btrfs subvolumes share their partition's bar."), 8, 8)
     b.add(ts("Disk throughput (read above, write below)", [
         tgt(f"rate(node_disk_read_bytes_total{{{H}}}[$__rate_interval]) {PHYS_DISK}", "{{device}} {{model}} read", "A"),
         tgt(f"rate(node_disk_written_bytes_total{{{H}}}[$__rate_interval]) {PHYS_DISK}", "{{device}} {{model}} write", "B"),

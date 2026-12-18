@@ -107,7 +107,7 @@ data:
                 "uid": "$datasource"
               },
               "refId": "F",
-              "expr": "max by (instance) (100 * (1 - node_filesystem_avail_bytes{instance=~\"$host\", fstype!~\"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs\"} / node_filesystem_size_bytes{instance=~\"$host\", fstype!~\"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs\"})) * on (instance) group_left (nodename) node_uname_info",
+              "expr": "max by (instance) (100 * (1 - node_filesystem_avail_bytes{instance=~\"$host\", fstype!~\"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs|nfs.*|cifs|smb.*\"} / node_filesystem_size_bytes{instance=~\"$host\", fstype!~\"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs|nfs.*|cifs|smb.*\"})) * on (instance) group_left (nodename) node_uname_info",
               "legendFormat": "__auto",
               "instant": true,
               "range": false,
@@ -1517,7 +1517,7 @@ data:
         {
           "type": "bargauge",
           "title": "Disk space used",
-          "description": "",
+          "description": "One bar per partition or pool; btrfs subvolumes share their partition's bar.",
           "datasource": {
             "type": "prometheus",
             "uid": "$datasource"
@@ -1529,8 +1529,8 @@ data:
                 "uid": "$datasource"
               },
               "refId": "A",
-              "expr": "100 * (1 - node_filesystem_avail_bytes{instance=~\"$host\", fstype!~\"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs\"} / node_filesystem_size_bytes{instance=~\"$host\", fstype!~\"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs\"})",
-              "legendFormat": "{{mountpoint}}",
+              "expr": "max by (device, fstype) (100 * (1 - node_filesystem_avail_bytes{instance=~\"$host\", fstype!~\"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs|nfs.*|cifs|smb.*\"} / node_filesystem_size_bytes{instance=~\"$host\", fstype!~\"tmpfs|overlay|squashfs|ramfs|nsfs|fuse.*|rootfs|vfat|devtmpfs|autofs|nfs.*|cifs|smb.*\"}))",
+              "legendFormat": "{{device}} ({{fstype}})",
               "instant": true,
               "range": false
             }
@@ -1556,7 +1556,7 @@ data:
                   }
                 ]
               },
-              "displayName": "${__field.labels.mountpoint}",
+              "displayName": "${__field.labels.device} (${__field.labels.fstype})",
               "max": 100
             },
             "overrides": []
