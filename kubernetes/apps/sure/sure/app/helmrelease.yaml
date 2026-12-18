@@ -131,6 +131,14 @@ spec:
         enabled: false  # MCP reverse proxy only; Rails reaches Ollama, Garage and SimpleFIN directly.
       mcpProxy:
         upstream: ""  # Chart resolves http://sure:80/mcp.
+      # Chart default (64Mi/128Mi) OOM-killed it 31 times Dec 15-17 during bulk MCP
+      # work: it buffers and scans whole responses. Idle heap is ~60Mi.
+      resources:
+        requests:
+          cpu: 50m
+          memory: 128Mi
+        limits:
+          memory: 384Mi
       serviceMonitor:
         enabled: true
       mcpSessionBinding:

@@ -4,7 +4,7 @@ Sure is internal-only at `https://money.endsys.cloud` (LAN, and NetBird once the
 
 ## Finance boundary
 
-Ledger is the only agent permitted to use Sure MCP. Mimir never reads Sure logs, execs into its pods, queries its database, opens its backups, or calls its MCP endpoint. Mimir checks only `/up` via Gatus, aggregate Prometheus metrics and Kubernetes object status. Before giving Ledger the token, Sean or Ledger must confirm that Ledger does not retain financial content in shared Hindsight memory. Do not paste financial content or credentials in tooling output or chat.
+Two agents use Sure MCP, each with its own credentials: Ledger (legacy env token) and Mimir (its own OAuth client; Sean's choice, 2026-12-15). Pipelock's tool policy applies to both alike. Neither copies raw transactions, balances or account numbers into notes, memory or skills. Mimir never reads Sure logs, execs into its pods, queries its database or opens its backups; for health it uses `/up` via Gatus, aggregate Prometheus metrics and Kubernetes object status. Do not paste financial content or credentials in tooling output or chat.
 
 The Gateway routes MCP through Pipelock; a pod that can access the web Service directly is not protected by the HTTPRoute. Do not expose the web Service through any other route. Sure validates the bearer token upstream; Pipelock passes it through rather than consuming it as a listener token. Keep preview features off and restrict the Pocket ID client to Sean's group.
 
@@ -32,7 +32,7 @@ On every Sure chart **or** image bump, diff the [documented MCP tool list](https
 
 ## Monitoring and recovery
 
-Gatus checks `/up`; Sure does not serve Prometheus metrics. Prometheus scrapes Pipelock and the Sidekiq exporter and alerts on default-queue latency and dead-set growth. The shared CNPG PodMonitor and backup rules cover WAL, base backups and the never-backed-up case.
+Gatus checks `/up`; Sure does not serve Prometheus metrics. Prometheus scrapes Pipelock and the Sidekiq exporter and alerts on default-queue latency and dead-set growth. The shared CNPG PodMonitor and backup rules cover WAL, base backups and the never-backed-up case. Pipelock runs with 128Mi requested and a 384Mi limit, not the chart's 128Mi limit: it buffers and scans whole MCP responses, and bulk categorization work OOM-killed it 31 times in two days (2026-12-15 to 12-17). Watch "Closest to memory limit" on the Kubernetes Resources dashboard.
 
 CNPG archives WAL to `cnpg-sure` and schedules its daily base backup for 03:15 UTC. Velero runs at 02:25 UTC for the namespace, including Secrets; both stores must be treated as sensitive. Velero copies are not a substitute for point-in-time PostgreSQL recovery. Velero does not copy the application uploads in `sure-storage`. Sean owns the first backup and restore drill under the [CNPG backup standard](../database/cnpg-backup-standard.md); neither was verified against a live cluster by this change.
 
