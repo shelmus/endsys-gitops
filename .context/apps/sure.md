@@ -32,7 +32,7 @@ On every Sure chart **or** image bump, diff the [documented MCP tool list](https
 
 ## Monitoring and recovery
 
-Gatus checks `/up`; Sure does not serve Prometheus metrics. Prometheus scrapes Pipelock and the Sidekiq exporter and alerts on default-queue latency and dead-set growth. The shared CNPG PodMonitor and backup rules cover WAL, base backups and the never-backed-up case.
+Gatus checks `/up`; Sure does not serve Prometheus metrics. Prometheus scrapes Pipelock and the Sidekiq exporter and alerts on default-queue latency and dead-set growth. The shared CNPG PodMonitor and backup rules cover WAL, base backups and the never-backed-up case. Pipelock runs with 128Mi requested and a 384Mi limit, not the chart's 128Mi limit: it buffers and scans whole MCP responses, and bulk categorization work OOM-killed it 31 times in two days (2026-12-15 to 12-17). Watch "Closest to memory limit" on the Kubernetes Resources dashboard.
 
 CNPG archives WAL to `cnpg-sure` and schedules its daily base backup for 03:15 UTC. Velero runs at 02:25 UTC for the namespace, including Secrets; both stores must be treated as sensitive. Velero copies are not a substitute for point-in-time PostgreSQL recovery. Velero does not copy the application uploads in `sure-storage`. Sean owns the first backup and restore drill under the [CNPG backup standard](../database/cnpg-backup-standard.md); neither was verified against a live cluster by this change.
 
