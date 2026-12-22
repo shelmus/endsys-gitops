@@ -33,6 +33,7 @@ Exposure is derived from active `HTTPRoute` resources and Helm chart route confi
 
 | Namespace | App | Exposure | Purpose |
 | --- | --- | --- | --- |
+| bambuddy | bambuddy | internal | 3D printer, filament inventory and print queue |
 | calagopus | calagopus | internal | Game server management panel |
 | cert-manager | cert-manager | — | TLS certificate management |
 | cnpg-system | cnpg-operator | — | PostgreSQL operator |

@@ -68,6 +68,7 @@ System design and infrastructure patterns for the endsys-gitops cluster.
 |-----|-----------|---------|----------|
 | Immich | immich | Photo management | CNPG + Dragonfly |
 | PocketID | pocket-id | OIDC identity provider | SQLite (Longhorn PVC) |
+| Bambuddy | bambuddy | Internal 3D printer, filament inventory and print queue (trial) | SQLite on Longhorn |
 | [Sure](../apps/sure.md) | sure | Internal personal finance; MCP through Pipelock | CNPG + Dragonfly |
 | Velero | velero | Cluster backup | - |
 | Gatus | gatus | Uptime monitoring | - |
@@ -98,6 +99,7 @@ flux-system (bootstrap)
             ├── immich (depends on: cnpg-operator, external-secrets-stores, csi-driver-nfs)
             ├── kube-prometheus-stack (depends on: external-secrets-stores)
             ├── gatus
+            ├── bambuddy
             ├── calagopus
             └── ...
 ```
