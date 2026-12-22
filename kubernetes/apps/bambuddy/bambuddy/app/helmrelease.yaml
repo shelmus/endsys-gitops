@@ -110,7 +110,7 @@ spec:
 
     route:
       app:
-        hostnames: ["bambuddy.${SECRET_DOMAIN}"]
+        hostnames: ["prints.${SECRET_DOMAIN}"]
         parentRefs:
           - name: internal
             namespace: kube-system
