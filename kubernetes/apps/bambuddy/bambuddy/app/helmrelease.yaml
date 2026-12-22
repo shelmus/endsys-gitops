@@ -1,0 +1,121 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
+# Bambuddy: filament inventory, AMS view and print queue for the Bambu P2S.
+# Trial deployment on SQLite. Only the web UI is exposed: the virtual-printer
+# ports (322, 990, 8883, ...) are not, and printer discovery does not cross
+# VLANs, so add the printer by IP.
+#
+# Login is OFF until first-run setup is completed, so whoever opens the UI
+# first can claim it. Internal gateway only.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: bambuddy
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    controllers:
+      bambuddy:
+        # SQLite on a ReadWriteOnce volume: never run two pods at once.
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/maziggy/bambuddy
+              tag: 1.4.0@sha256:8dfabc059864b353b277927d2cea31f10722b465d849857468e0ffa0f7f018e2
+            env:
+              TZ: America/New_York
+              PORT: &port 8000
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: *port
+                  periodSeconds: 15
+                  timeoutSeconds: 5
+                  failureThreshold: 4
+              readiness: *probes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: *port
+                  periodSeconds: 5
+                  failureThreshold: 60
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              # The image sets a file capability on python; without this one in
+              # the bounding set, exec fails with "Operation not permitted".
+              capabilities: { drop: ["ALL"], add: ["NET_BIND_SERVICE"] }
+            resources:
+              requests:
+                cpu: 50m
+                memory: 384Mi
+              limits:
+                memory: 1Gi
+
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile: { type: RuntimeDefault }
+
+    service:
+      app:
+        controller: bambuddy
+        ports:
+          http:
+            port: *port
+
+    persistence:
+      # Database, encryption keys, imported 3MF files and print archive.
+      data:
+        type: persistentVolumeClaim
+        storageClass: longhorn
+        accessMode: ReadWriteOnce
+        size: 10Gi
+        globalMounts:
+          - path: /app/data
+      logs:
+        type: emptyDir
+        sizeLimit: 1Gi
+        globalMounts:
+          - path: /app/logs
+      # Bambuddy's own backup stages a full copy of the data here before zipping.
+      tmp:
+        type: emptyDir
+        sizeLimit: 10Gi
+        globalMounts:
+          - path: /tmp
+
+    route:
+      app:
+        hostnames: ["prints.${SECRET_DOMAIN}"]
+        parentRefs:
+          - name: internal
+            namespace: kube-system
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port

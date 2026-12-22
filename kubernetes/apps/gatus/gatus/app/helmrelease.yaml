@@ -149,6 +149,15 @@ spec:
             - "[CONNECTED] == true"
             - "[STATUS] == 200"
             - "[BODY].oobe_step != register"
+        - name: bambuddy
+          enabled: true
+          group: internal
+          url: https://prints.endsys.cloud/health
+          interval: 1m
+          conditions:
+            - "[CONNECTED] == true"
+            - "[STATUS] == 200"
+            - "[BODY].status == healthy"
         - name: grafana
           enabled: true
           group: internal

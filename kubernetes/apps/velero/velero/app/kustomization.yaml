@@ -16,5 +16,6 @@ resources:
   - ./schedules/hindsight-schedule.yaml
   - ./schedules/forgejo-schedule.yaml
   - ./schedules/netbird-schedule.yaml
+  - ./schedules/bambuddy-schedule.yaml
   - ./schedules/calagopus-schedule.yaml
   - ./schedules/sure-schedule.yaml

@@ -47,6 +47,7 @@ Current schedules:
 | `coder-daily` | coder | `15 2 * * *` (2:15 AM UTC) | 30 days |
 | `hindsight-daily` | hindsight | `20 2 * * *` (2:20 AM UTC) | 30 days |
 | `sure-daily` | sure | `25 2 * * *` (2:25 AM UTC) | 30 days |
+| `bambuddy-daily` | bambuddy | `55 2 * * *` (2:55 AM UTC) | 30 days |
 
 ### What the Backups Do Not Cover Yet
 
