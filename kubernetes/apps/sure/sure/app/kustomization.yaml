@@ -6,6 +6,7 @@ resources:
   - ./postgres-cluster.yaml
   - ./cnpg-backup-sure-postgres.yaml
   - ./externalsecret.yaml
+  - ./forgejo-pull.yaml
   - ./dragonfly.yaml
   - ./storage-proxy.yaml
   - ./helmrelease.yaml

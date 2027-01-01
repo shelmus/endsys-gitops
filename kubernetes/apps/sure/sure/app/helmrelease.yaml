@@ -19,9 +19,23 @@ spec:
   install:
     remediation:
       retries: 3
+  # The chart falls back to Sure's pull secret for the unrelated public proxy.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: sure-pipelock
+            patch: |-
+              - op: remove
+                path: /spec/template/spec/imagePullSecrets
   values:
     image:
-      tag: "2026.12.9"
+      # Temporary 2026.12.9 + SimpleFIN #6638. Restore upstream after release.
+      repository: code.endsys.cloud/sure-images/sure
+      tag: "493140236746a623557e57083870f9a1d8f87a39@sha256:f578793123838e276ef13bb465dcd9c5ff546bc421d2af78e5e0d3492a5267ed"
+      imagePullSecrets:
+        - name: sure-forgejo-pull
     cnpg:
       enabled: false
       cluster:
