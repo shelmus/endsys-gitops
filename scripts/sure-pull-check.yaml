@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sure-pull-check
+  namespace: sure
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 1800
+  activeDeadlineSeconds: 300
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: sure-forgejo-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: pull-check
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          image: code.endsys.cloud/sure-images/sure@sha256:f578793123838e276ef13bb465dcd9c5ff546bc421d2af78e5e0d3492a5267ed
+          imagePullPolicy: Always
+          command: ["/bin/sh", "-ec", "echo pull-ok"]
