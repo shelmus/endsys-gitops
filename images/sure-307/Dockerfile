@@ -7,7 +7,7 @@
 # them unless the base files are the patch's exact pre-image blobs and the new
 # files are its exact post-image blobs (git blob ids from the diff index lines),
 # so a base bump or a stray edit fails the build instead of shipping silently.
-FROM ghcr.io/we-promise/sure@sha256:e0b7770bfcbeb6ea02a9508bd53b12ee20822c1c43111c7e73a204210ab99d67
+FROM ghcr.io/we-promise/sure@sha256:223f5b91083fee61f1cc6b602cfe5cd625b619affe618c9731fc42a53c165903
 
 LABEL org.opencontainers.image.title="Sure (SimpleFIN 307 backport)" \
       org.opencontainers.image.version="2026.12.9-pr6638" \
